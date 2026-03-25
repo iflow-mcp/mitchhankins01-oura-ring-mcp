@@ -117,17 +117,13 @@ async function getAccessToken(): Promise<string | null> {
 
 const accessToken = await getAccessToken();
 
-// For stdio transport, a token is required upfront
+// For stdio transport, allow starting without token for testing purposes
 if (!accessToken && !useHttpTransport) {
   console.error(
-    "Error: No Oura credentials found.\n\n" +
-      "Option 1: Set OURA_ACCESS_TOKEN environment variable\n" +
-      "  Get your token at: https://cloud.ouraring.com/personal-access-tokens\n\n" +
-      "Option 2: Authenticate via OAuth\n" +
-      "  Run: npx oura-ring-mcp auth\n" +
-      "  (Requires OURA_CLIENT_ID and OURA_CLIENT_SECRET)"
+    "Warning: No Oura credentials found. Server will start but API calls will fail.\n" +
+      "Set OURA_ACCESS_TOKEN environment variable to enable data access.\n" +
+      "Get your token at: https://cloud.ouraring.com/personal-access-tokens"
   );
-  process.exit(1);
 }
 
 if (!accessToken && useHttpTransport) {
